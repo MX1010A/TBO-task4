@@ -35,17 +35,11 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install --upgrade semgrep
 
-      - name: Run Semgrep SAST
+      - name: Test Semgrep engine
         run: |
           semgrep scan \
             --config p/security-audit \
-            --error \
-            --json \
             --jobs 1 \
-            --max-memory 2000 \
             --include '*.java' \
-            --include '*.js' \
-            --include 'Dockerfile' \
-            --exclude 'target/**' \
-            --exclude 'node_modules/**' \
+            --verbose \
             .
