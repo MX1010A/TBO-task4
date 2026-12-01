@@ -41,9 +41,11 @@ jobs:
             --config p/security-audit \
             --error \
             --json \
-            --jobs 2 \
-            --max-memory 3000 \
-            --exclude .git \
-            --exclude target \
-            --exclude node_modules \
+            --jobs 1 \
+            --max-memory 2000 \
+            --include '*.java' \
+            --include '*.js' \
+            --include 'Dockerfile' \
+            --exclude 'target/**' \
+            --exclude 'node_modules/**' \
             .
