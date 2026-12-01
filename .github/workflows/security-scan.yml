@@ -33,8 +33,17 @@ jobs:
       - name: Install Semgrep
         run: |
           python -m pip install --upgrade pip
-          python -m pip install semgrep
+          python -m pip install --upgrade semgrep
 
       - name: Run Semgrep SAST
         run: |
-          semgrep scan --config p/security-audit --error --json --jobs 2 --max-memory 3000 .
+          semgrep scan \
+            --config p/security-audit \
+            --error \
+            --json \
+            --jobs 2 \
+            --max-memory 3000 \
+            --exclude .git \
+            --exclude target \
+            --exclude node_modules \
+            .
