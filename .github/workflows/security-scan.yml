@@ -2,9 +2,9 @@ name: Security Scan
 
 on:
   push:
-    branches: [ "main" ]
+    branches: ["main"]
   pull_request:
-    branches: [ "main" ]
+    branches: ["main"]
 
 jobs:
   security-tests:
@@ -21,25 +21,19 @@ jobs:
       - name: Run Trivy scan
         uses: aquasecurity/trivy-action@v0.36.0
         with:
-          image-ref: 'myapp:latest'
-          vuln-type: 'os,library'
-          format: 'table'
+          image-ref: "myapp:latest"
+          vuln-type: "os,library"
+          format: "table"
 
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.x"
-
-      - name: Install Semgrep
+      - name: Run Semgrep SAST
         run: |
-          python -m pip install --upgrade pip
-          python -m pip install --upgrade semgrep
-
-      - name: Test Semgrep engine
-        run: |
-          semgrep scan \
-            --config p/security-audit \
-            --jobs 1 \
-            --include '*.java' \
-            --verbose \
-            .
+          docker run --rm \
+            -v "$GITHUB_WORKSPACE:/src" \
+            -w /src \
+            semgrep/semgrep:1.186.0 \
+            semgrep scan \
+              --config p/java \
+              --error \
+              --json \
+              --jobs 1 \
+              .
