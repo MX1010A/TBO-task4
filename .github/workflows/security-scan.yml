@@ -36,4 +36,5 @@ jobs:
           python -m pip install semgrep
 
       - name: Run Semgrep SAST
-        run: semgrep --config p/security-audit --error --json .
+        run: |
+          semgrep scan --config p/security-audit --error --json --jobs 2 --max-memory 3000 .
