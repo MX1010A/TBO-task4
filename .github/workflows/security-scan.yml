@@ -32,7 +32,7 @@ jobs:
             -w /src \
             semgrep/semgrep:1.186.0 \
             semgrep scan \
-              --config p/java \
+              --config p/security-audit \
               --error \
               --json \
               --jobs 1 \
